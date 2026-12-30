@@ -155,7 +155,8 @@ function drawS(sw) {
     const loop = () => { show(); raf = requestAnimationFrame(loop); };
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting && !calm.matches) { video.play().catch(() => {}); loop(); } else video.pause();
+      /* an iPhone in Low Power Mode refuses to start it: offer the play button */
+      if (e.isIntersecting && !calm.matches) { video.play().catch(no => { if (no.name === 'NotAllowedError') video.controls = true; }); loop(); } else video.pause();
     }, { threshold: 0.05 }).observe(video);
     if (calm.matches) { video.controls = true; video.addEventListener('timeupdate', show); }
   });
