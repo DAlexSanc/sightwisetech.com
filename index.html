@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="images/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=90dfd6ad">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://sightwisetech.com/#org", "name": "SightwiseTech", "alternateName": ["Sightwise Tech", "SightWise"], "url": "https://sightwisetech.com/", "logo": "https://sightwisetech.com/images/mark-512.png", "email": "contact@sightwisetech.com", "foundingDate": "2024", "address": {"@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX"}, "areaServed": ["MX", "US", "AR", "BR"], "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "contact@sightwisetech.com", "availableLanguage": ["es", "en", "pt"]}, "knowsAbout": ["Microscopios industriales", "Inspección visual", "Visión artificial", "Industrial microscopes", "Machine vision", "Visual inspection"]}, {"@type": "WebSite", "@id": "https://sightwisetech.com/#site", "name": "SightwiseTech", "alternateName": ["Sightwise Tech", "SightWise"], "url": "https://sightwisetech.com/", "inLanguage": ["en", "es-MX"], "publisher": {"@id": "https://sightwisetech.com/#org"}}]}</script>
 </head>
@@ -31,7 +31,7 @@
   <a class="lang-bar" href="es/index.html" hreflang="es" lang="es" aria-label="Español">ES</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="products.html">Products</a>
+    <a href="products.html">Microscopes</a>
     <a href="computar-lenses.html">Lenses</a>
     <a href="inspectr.html">INSPECTR</a>
     <a href="applications.html">Applications</a>
@@ -44,7 +44,7 @@
 <section class="hero scene on-black" aria-labelledby="hero-h">
   <div class="sw">
     <div class="sw-box"><img class="sw-pic" src="images/board-960.webp" srcset="images/board-960.webp 960w, images/board.webp 1760w" sizes="100vw" width="1760" height="1078" alt="Circuit board under magnification, seen through the S of the SightwiseTech logo" fetchpriority="high"></div>
-    <div class="sw-1 rides-r"><h1 id="hero-h">See the defect<br>before it ships</h1></div>
+    <div class="sw-1 rides-r"><h1 id="hero-h">See the defect <br>before it ships</h1></div>
     <div class="sw-2 rides-l">
       <p>SightwiseTech supplies microscopes and digital inspection systems, and builds INSPECTR, a camera that passes or fails each part.</p>
       <div class="actions"><a class="btn" href="contact.html">Request a quote</a><a class="more" href="products.html">See the systems</a></div>
@@ -83,8 +83,8 @@
       <li class="rv"><h3>Print against its code</h3><p class="muted">Reads the QR or Data Matrix, then checks that the text printed beside it says the same.</p><span class="plate-line ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.5L20 6.5"/></svg>LOT 26B07 matches its code</span></li>
       <li class="rv" style="--i:1"><h3>Polarity and presence</h3><p class="muted">Finds the diode or capacitor that went in backwards, and the one that never went in.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>C3 reversed</span></li>
       <li class="rv" style="--i:2"><h3>Defects it has learned</h3><p class="muted">Trained on pictures of your own good and bad parts: paste, scratches, stains, missing material.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>Paste smeared, pad 5</span></li>
-      <li class="rv"><h3>Width, diameter, angle</h3><p class="muted">Measured on the picture in millimetres and compared with your tolerance.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>3.31 mm, limit 3.25</span></li>
-      <li class="rv" style="--i:1"><h3>Wire order</h3><p class="muted">Compares the colours at the connector with the order you taught, one position at a time.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>Position 5: green, not blue</span></li>
+      <li class="rv"><h3>Width, diameter, angle</h3><p class="muted">Measured on the picture in millimeters and compared with your tolerance.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>3.31 mm, limit 3.25</span></li>
+      <li class="rv" style="--i:1"><h3>Wire order</h3><p class="muted">Compares the colors at the connector with the order you taught, one position at a time.</p><span class="plate-line no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>Position 5: green, not blue</span></li>
       <li class="rv" style="--i:2"><h3>Parts at any angle</h3><p class="muted">Finds the part by its outline first, so nobody has to line it up perfectly.</p><span class="plate-line ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.5L20 6.5"/></svg>Found, turned 37°</span></li>
     </ul>
   </div>
@@ -105,7 +105,7 @@
         <button type="button" data-mag="10" aria-pressed="false">0.25 to 0.5 mm</button>
         <button type="button" data-mag="20" aria-pressed="true">under 0.25 mm</button>
       </div>
-      <p class="rf-note muted" aria-live="polite">IPC-A-610 inspects pads under 0.25 mm at 20×, up to 40× to confirm a reject.</p>
+      <p class="rf-note muted" aria-live="polite">IPC-A-610 inspects pads under 0.25 mm at 20×, up to 40× to confirm a reject.</p>
     </div>
     <div class="rf-read rv"><output for="rf-range">20×</output><p class="rf-name lead">Stereo microscopes</p></div>
     <div class="rf-stage rv pic">
@@ -119,15 +119,17 @@
       <div class="rf-scale"><input class="rf-range" id="rf-range" type="range" min="0" max="1000" step="1" value="420" aria-label="Magnification"></div>
       <div class="rf-ticks" aria-hidden="true"><span style="--a:0%">1×</span><span class="w" style="--a:9.72%">2</span><span style="--a:22.57%">5</span><span class="w" style="--a:32.29%">10</span><span style="--a:42.01%">20</span><span class="w" style="--a:54.86%">50</span><span style="--a:64.58%">100</span><span class="w" style="--a:74.3%">200</span><span class="w" style="--a:87.15%">500</span><span style="--a:100%">1250×</span></div>
       <div class="rf-rows">
-        <a class="rf-row" data-id="magnifier" data-rank="1" data-min="1.5" data-max="2.6" href="products.html#magnifiers" style="--a:10.2%;--b:12.6%"><b>Bench magnifiers</b><span>2.25×</span><i></i></a>
-        <a class="rf-row in" data-id="autofocus" data-rank="4" data-min="1" data-max="60" href="products.html#ufa" style="--a:0%;--b:57.42%"><b>Autofocus video</b><span>1× to 30×, digital to 60×</span><i></i></a>
-        <a class="rf-row in" data-id="stereo" data-rank="2" data-min="6.7" data-max="45" href="products.html#binocular" style="--a:26.67%;--b:53.38%"><b>Stereo microscopes</b><span>6.7× to 45×</span><i></i></a>
-        <a class="rf-row in" data-id="trino" data-rank="3" data-min="6.7" data-max="250" href="products.html#trinocular" style="--a:26.67%;--b:77.43%"><b>Trinocular with camera</b><span>up to 250× on screen</span><i></i></a>
-        <a class="rf-row in" data-id="digital" data-rank="5" data-min="7" data-max="1250" href="products.html#digital" style="--a:27.29%;--b:100%"><b>Digital microscopes</b><span>7× to 1250×</span><i></i></a>
+        <a class="rf-row" data-id="magnifier" data-rank="1" data-min="1.5" data-max="2.6" href="bench-magnifiers.html" style="--a:10.2%;--b:12.6%"><b>Bench magnifiers</b><span>2.25×</span><i></i></a>
+        <a class="rf-row in" data-id="autofocus" data-rank="4" data-min="1" data-max="60" href="autofocus-video-inspection.html" style="--a:0%;--b:57.42%"><b>Autofocus video</b><span>1× to 30×, digital to 60×</span><i></i></a>
+        <a class="rf-row in" data-id="stereo" data-rank="2" data-min="6.7" data-max="45" href="stereo-microscopes.html" style="--a:26.67%;--b:53.38%"><b>Stereo microscopes</b><span>6.7× to 45×</span><i></i></a>
+        <a class="rf-row in" data-id="trino" data-rank="3" data-min="6.7" data-max="250" href="trinocular-microscopes.html" style="--a:26.67%;--b:77.43%"><b>Trinocular with camera</b><span>up to 250× on screen</span><i></i></a>
+        <a class="rf-row in" data-id="digital" data-rank="5" data-min="7" data-max="1250" href="digital-microscopes.html" style="--a:27.29%;--b:100%"><b>Digital microscopes</b><span>7× to 1250×</span><i></i></a>
       </div>
     </div>
     </div>
-    <p class="rf-more rv"><span>Building your own machine? Its camera needs a lens, not a microscope.</span> <a class="more" href="computar-lenses.html">Find your Computar lens</a></p>
+    <p class="rf-more rv"><span>Not sure which one yet?</span> <a class="more" href="how-to-choose-a-microscope.html">How to choose a microscope</a></p>
+    <p class="rf-more next rv"><span>Where do these figures come from?</span> <a class="more" href="ipc-a-610-magnification.html">What magnification IPC-A-610 asks for</a></p>
+    <p class="rf-more next rv"><span>Building your own machine? Its camera needs a lens, not a microscope.</span> <a class="more" href="computar-lenses.html">Find your Computar lens</a></p>
   </div>
 </section>
 
@@ -173,10 +175,12 @@
 </main>
 <footer class="on-black">
   <div class="wrap foot">
-    <ul><li><a href="products.html">Products</a></li><li><a href="computar-lenses.html">Lenses</a></li><li><a href="inspectr.html">INSPECTR</a></li><li><a href="applications.html">Applications</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="catalog/SightwiseTech-Catalog.pdf">Catalogue (PDF)</a></li></ul>
+    <ul><li><a href="products.html">Microscopes</a></li><li><a href="computar-lenses.html">Lenses</a></li><li><a href="inspectr.html">INSPECTR</a></li><li><a href="applications.html">Applications</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="catalog/SightwiseTech-Catalog.pdf">Catalog (PDF)</a></li></ul>
+    <ul class="foot-more" aria-label="Microscopes"><li><a href="stereo-microscopes.html">Stereo microscopes</a></li><li><a href="trinocular-microscopes.html">Trinocular microscopes</a></li><li><a href="digital-microscopes.html">Digital microscopes</a></li><li><a href="autofocus-video-inspection.html">Autofocus video</a></li><li><a href="bench-magnifiers.html">Bench magnifiers</a></li><li><a href="microscope-lighting.html">Microscope lighting</a></li><li><a href="how-to-choose-a-microscope.html">How to choose a microscope</a></li></ul>
+    <ul class="foot-more" aria-label="Lenses and guides"><li><a href="telecentric-lenses.html">Telecentric lenses</a></li><li><a href="motorized-usb-lenses.html">LensConnect</a></li><li><a href="swir-lenses.html">SWIR lenses</a></li><li><a href="rugged-lenses.html">Rugged lenses</a></li><li><a href="how-to-choose-a-lens.html">How to choose a lens</a></li><li><a href="ipc-a-610-magnification.html">Magnification for IPC-A-610</a></li></ul>
     <p>© SightwiseTech. Guadalajara, Jalisco, México.</p>
   </div>
 </footer>
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=0dc6c716" defer></script>
 </body>
 </html>

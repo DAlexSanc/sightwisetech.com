@@ -1,39 +1,21 @@
 /* Computar page: finds the focal length and the models that fit, and shows what refocusing by USB does.
-   Loads after site.js, which sets ES (Spanish page or not), $, $$, clamp and calm. */
+   Loads after site.js, which sets ES (Spanish page or not), $, $$, clamp and calm, and lens-data.js, which has the sensors and models. */
 
 /* ---------- lens finder ---------- */
 {
   const lf = $('.lf');
   if (lf) {
-    /* common camera sensors: width and height in mm, pixels across, diagonal in mm */
-    const SENSORS = {
-      '1/2.9': [4.97, 3.73, 1440, 6.2], '1/1.8': [7.07, 5.3, 2048, 8.9], '2/3': [8.45, 7.07, 2448, 11], '1/1.1': [11.31, 8.24, 4128, 14],
-      '1': [13.19, 8.81, 5496, 15.9], '1.1': [14.19, 10.38, 4112, 17.6], '1.2': [14.6, 12.63, 5328, 19.3],
-    };
-    /* From our Computar price list, checked against the maker's data sheets. Each series: how it is used, picture circle in mm, megapixels, format,
-       then its models as [name, focal length in mm, closest distance in mm]. Smallest circle first. */
-    const SERIES = [
-      ['hand', 11, 6, '2/3', [['M0528-MPW3', 5, 100], ['M0828-MPW3', 8, 100], ['M1228-MPW3', 12, 100], ['M1628-MPW3', 16, 250], ['M2528-MPW3', 25, 200], ['M3528-MPW3', 35, 250], ['M5028-MPW3', 50, 300], ['M7528-MPW3', 75, 400]]],
-      ['hand', 16, 20, '1', [['V0826-MPZ', 8, 100], ['V1226-MPZ', 12, 100], ['V1624-MPZ', 16, 100], ['V2520-MPZ', 25, 150], ['V3522-MPZ', 35, 200], ['V5024-MPZ', 50, 200], ['V7531-MPZ', 75, 250]]],
-      ['hand', 17.6, 24, '1.1', [['V0828-MPY2', 8, 200], ['V1228-MPY2', 12, 300], ['V1628-MPY2', 16, 300], ['V2528-MPY', 25, 300], ['V3528-MPY', 35, 300], ['V5028-MPY', 50, 500]]],
-      ['hand', 22, 50, '1.4', [['F1228-MPT', 12, 150], ['F1628-MPT', 16, 150], ['F2524-MPT', 25, 150], ['F3526-MPT', 35, 150], ['F5026-MPT', 50, 250]]],
-      ['shake', 11, 16, '2/3', [['M0828-MPX', 8, 100], ['M1228-MPX', 12, 100], ['M1628-MPX', 16, 100], ['M2528-MPX', 25, 100], ['M3528-MPX', 35, 150], ['M5028-MPX', 50, 200], ['M7538-MPX', 75, 250]]],
-      ['shake', 16, 20, '1', [['V0826-MPZ-R', 8, 100], ['V1226-MPZ-R', 12, 100], ['V1624-MPZ-R', 16, 100], ['V2526-MPZ-R', 25, 150], ['V3522-MPZ-R', 35, 200], ['V5024-MPZ-R', 50, 200], ['V7531-MPZ-R', 75, 250]]],
-      ['usb', 14, 12, '1/1.1', [['DL0828UC-MPY', 8, 100], ['DL1224UC-MPY', 12, 100], ['DL1623UC-MPY', 16, 110], ['DL2523UC-MPY', 25, 120], ['DL3525UC-MPY', 35, 160], ['DL5028UC-MPY', 50, 200]]],
-      ['usb', 16, 20, '1', [['VL0826U-MPZ', 8, 100], ['VL1226U-MPZ', 12, 100], ['VL1624U-MPZ', 16, 100], ['VL2520U-MPZ', 25, 150], ['VL3522U-MPZ', 35, 200], ['VL5024U-MPZ', 50, 200], ['VL7531U-MPZ', 75, 250]]],
-    ];
     const L = ES ? {
       wide: ' mm de ancho', size: (w, h, mp) => `Mide ${w} × ${h} mm y suele tener ${mp} MP`, sees: (w, h) => `ve ${w} × ${h} mm`, pixel: v => `Cada píxel cubre ${v} mm.`,
-      fill: (f, d) => ` Con una de ${f} mm a ${d} mm de distancia, la pieza llena la imagen.`, far: (f, d) => `Desde ahí ni la lente de ${f} mm alcanza a ver todo. Aléjela a ${d} mm o use un sensor más grande.`,
-      cap: f => `El recuadro azul es lo que ve la lente de ${f} mm desde ahí. Los blancos son las distancias focales vecinas.`, use: { hand: 'Ajuste a mano', shake: 'Para máquinas que vibran', usb: 'Enfoque e iris por USB' },
-      ask: 'Cotizar', none: 'Las lentes fijas no enfocan tan cerca. Para esto conviene una macro o una telecéntrica.', label: (f, w) => `Lente de ${f} mm, ve ${w} mm de ancho`,
+      fill: (f, d) => ` Con uno de ${f} mm a ${d} mm de distancia, la pieza llena la imagen.`, far: (f, d) => `Desde ahí ni el lente de ${f} mm alcanza a ver todo. Aléjelo a ${d} mm o use un sensor más grande.`,
+      cap: f => `El recuadro azul es lo que ve el lente de ${f} mm desde ahí. Los blancos son las distancias focales vecinas.`, use: { hand: 'Ajuste a mano', shake: 'Para máquinas que vibran', usb: 'Enfoque e iris por USB' },
+      ask: 'Cotizar', none: 'Los lentes fijos no enfocan tan cerca. Para esto conviene uno macro o uno telecéntrico.', label: (f, w) => `Lente de ${f} mm, ve ${w} mm de ancho`,
     } : {
       wide: ' mm wide', size: (w, h, mp) => `It measures ${w} × ${h} mm and often has ${mp} MP`, sees: (w, h) => `sees ${w} × ${h} mm`, pixel: v => `Each pixel covers ${v} mm.`,
       fill: (f, d) => ` A ${f} mm lens placed at ${d} mm would fill the picture with the part.`, far: (f, d) => `Even the ${f} mm lens can’t see all of it from there. Move it back to ${d} mm, or use a larger sensor.`,
       cap: f => `The blue frame is what the ${f} mm lens sees from there. The white ones are the focal lengths next to it.`, use: { hand: 'Set by hand', shake: 'For machines that vibrate', usb: 'Focus and iris by USB' },
       ask: 'Get a quote', none: 'Fixed lenses don’t focus from so close. A macro or a telecentric lens suits this better.', label: (f, w) => `${f} mm lens, sees ${w} mm across`,
     };
-    const MP = { '1/2.9': 1.6, '1/1.8': 3.2, '2/3': 5, '1/1.1': 12, '1': 20, '1.1': 12, '1.2': 24 };
     const out = $('output', lf), sees = $('.lf-sees', lf), note = $('.lf-note', lf), cap = $('figcaption', lf), size = $('.lf-size', lf), list = $('.lf-models', lf);
     const width = $('#lf-width'), far = $('#lf-far'), chips = $$('.pads button', lf), frames = $$('.lf-frame', lf), shade = $('.lf-shade', lf), dim = $('.lf-dim text', lf);
     const PART = 400; /* the part is always this wide in the drawing, 800 units across; the frames move around it */
