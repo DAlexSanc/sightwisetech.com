@@ -4,6 +4,7 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const tie = s => s.replace(/(\d) (?=(mm|nm|MP|ms|AWG)\b)/g, '$1\u00a0'); /* a number and its unit stay on one line */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const desk = matchMedia('(min-width: 900px) and (min-height: 540px)');
 
@@ -17,7 +18,7 @@ const T = ES ? {
   ipc: ['IPC-A-610 revisa los pads de más de 1 mm con 1.5× a 3×.', 'IPC-A-610 revisa los pads de 0.5 a 1 mm con 3× a 7.5×.', 'IPC-A-610 revisa los pads de 0.25 a 0.5 mm con 7.5× a 10×.',
     'IPC-A-610 revisa los pads de menos de 0.25 mm con 20×, y hasta 40× para confirmar un rechazo.', 'Más de lo que IPC-A-610 pide en la línea: análisis de falla, primeras piezas y documentación.', 'Superficies, recubrimientos y fracturas, para laboratorios de calidad, ingeniería y nuevos productos.'],
   form: { missing: 'Escriba su nombre, un correo válido y un mensaje.', sending: 'Enviando…', send: 'Enviar', thanks: '<b>Gracias.</b> Recibimos su mensaje. Respondemos en menos de 24 horas, de lunes a viernes.',
-    subject: 'Consulta', lens: (m, f, s, w, d) => `Lente Computar ${m} (${f} mm)\nSensor: ${s}″\nNecesito ver ${w} mm de ancho desde ${d} mm\nCantidad: `, lines: ['Nombre', 'Empresa', 'Correo', 'Teléfono / WhatsApp', 'Industria'], mail: 'Su programa de correo debe mostrar el mensaje, listo para enviar. Si no se abrió nada, escriba a ' },
+    subject: 'Consulta', lens: (m, f, s, w, d) => `Lente Computar ${m} (${f} mm)\nSensor: ${s}″\nNecesito ver ${w} mm de ancho desde ${d} mm\nCantidad: `, model: m => `Lente Computar ${m}\nCantidad: \nCámara o tamaño de sensor: \nQué voy a inspeccionar: `, lines: ['Nombre', 'Empresa', 'Correo', 'Teléfono / WhatsApp', 'Industria'], mail: 'Su programa de correo debe mostrar el mensaje, listo para enviar. Si no se abrió nada, escriba a ' },
 } : {
   menu: ['Menu', 'Close'],
   word: { pass: 'Pass', fail: 'Fail', wait: 'Ready' },
@@ -26,7 +27,7 @@ const T = ES ? {
   ipc: ['IPC-A-610 inspects pads wider than 1 mm at 1.5× to 3×.', 'IPC-A-610 inspects pads of 0.5 to 1 mm at 3× to 7.5×.', 'IPC-A-610 inspects pads of 0.25 to 0.5 mm at 7.5× to 10×.',
     'IPC-A-610 inspects pads under 0.25 mm at 20×, up to 40× to confirm a reject.', 'Past what IPC-A-610 asks of the line: failure analysis, first articles and documentation.', 'Surfaces, plating and fractures, for quality labs, R&D and new product introduction.'],
   form: { missing: 'Please fill in your name, a valid email and a message.', sending: 'Sending…', send: 'Send', thanks: '<b>Thank you.</b> Your message is with us. We answer within 24 hours, Monday to Friday.',
-    subject: 'Enquiry', lens: (m, f, s, w, d) => `Computar ${m} lens (${f} mm)\nSensor: ${s}″\nI need to see ${w} mm across from ${d} mm\nQuantity: `, lines: ['Name', 'Company', 'Email', 'Phone / WhatsApp', 'Industry'], mail: 'Your mail program should now show the message, ready to send. If nothing opened, write to ' },
+    subject: 'Enquiry', lens: (m, f, s, w, d) => `Computar ${m} lens (${f} mm)\nSensor: ${s}″\nI need to see ${w} mm across from ${d} mm\nQuantity: `, model: m => `Computar ${m} lens\nQuantity: \nCamera or sensor size: \nWhat I’m inspecting: `, lines: ['Name', 'Company', 'Email', 'Phone / WhatsApp', 'Industry'], mail: 'Your mail program should now show the message, ready to send. If nothing opened, write to ' },
 };
 
 /* ---------- phone menu ---------- */
@@ -138,7 +139,7 @@ function drawS(sw) {
 /* ---------- footage: the verdict follows what the picture shows ---------- */
 {
   const { pass: PASS, excess: EXCESS, smear: SMEAR, move: MOVE } = T.film;
-  /* seconds in video/paste-*.mp4, taken from the colours of the boxes in each frame */
+  /* seconds in video/paste-*.mp4, taken from the colors of the boxes in each frame */
   const CUES = [[0, 'wait', MOVE], [0.2, 'pass', PASS], [2.3, 'wait', MOVE], [2.8, 'pass', PASS], [3.5, 'wait', MOVE], [3.7, 'fail', EXCESS],
     [7.35, 'wait', MOVE], [7.8, 'fail', SMEAR], [9.95, 'wait', MOVE], [10.6, 'fail', SMEAR], [12.4, 'wait', MOVE], [14.2, 'pass', PASS]];
   $$('.film').forEach(film => {
@@ -169,7 +170,7 @@ function drawS(sw) {
     const MAX = 1250, range = $('.rf-range', rf), out = $('output', rf), note = $('.rf-note', rf), name = $('.rf-name', rf);
     const rows = $$('.rf-row', rf), pics = $$('.rf-stage img', rf), pads = $$('.pads button', rf);
     const tidy = v => v < 10 ? Math.round(v * 2) / 2 : v < 100 ? Math.round(v) : Math.round(v / 10) * 10;
-    const NOTES = [3.01, 7.51, 10.01, 40.01, 250.01, Infinity].map((below, i) => [below, T.ipc[i]]);
+    const NOTES = [3.01, 7.51, 10.01, 40.01, 250.01, Infinity].map((below, i) => [below, tie(T.ipc[i])]);
     const set = (mag, from) => {
       const v = Math.log(mag) / Math.log(MAX);
       if (from !== 'range') range.value = Math.round(v * 1000);
@@ -256,8 +257,10 @@ $$('.view').forEach(view => {
     const [about, ...lens] = decodeURIComponent(location.hash.slice(1)).split(';');
     const topic = [...form.elements.topic.options].find(o => o.dataset.id && o.dataset.id === about);
     if (topic) topic.selected = true;
-    /* from the lens finder: model, focal length, sensor, width and distance */
-    if (about === 'lenses' && lens.length === 5 && lens.every(x => /^[\w./-]{1,20}$/.test(x))) form.elements.message.value = T.form.lens(...lens);
+    /* from the lens finder: model, focal length, sensor, width and distance. From the model tables: only the model. */
+    if (about === 'lenses' && [1, 5].includes(lens.length) && lens.every(x => /^[\w./-]{1,20}$/.test(x))) form.elements.message.value = lens.length === 5 ? T.form.lens(...lens) : T.form.model(lens[0]);
+    /* from the guide to choosing a microscope: the equipment it named */
+    try { const said = sessionStorage.getItem('ask'); if (said && topic && !lens.length) form.elements.message.value = said; sessionStorage.removeItem('ask'); } catch { /* nothing was kept */ }
     form.elements.page.value = (document.referrer || 'direct') + ' > ' + location.pathname + location.hash;
   }
 }
